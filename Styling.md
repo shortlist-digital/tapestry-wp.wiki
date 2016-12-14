@@ -1,5 +1,5 @@
 ## CSS-in-JS
-There are a bunch of libraries and techniques that we're testing out, [Aphrodite](https://github.com/Khan/aphrodite), [Glamor](https://github.com/threepointone/glamor) and [styled-components](https://github.com/styled-components/styled-components) are all in the mix.
+There are a bunch of libraries and techniques that we're testing out, [Aphrodite](https://github.com/Khan/aphrodite), [Glamor](https://github.com/threepointone/glamor) and [styled-components](https://github.com/styled-components/styled-components) are all in the mix. Making the move to purely JS controlled styles is a _big_ step so we need to make sure it's not too jarring, some libraries look properly crazy so the closer we can keep our component styles to actual CSS, the better.
 
 ### Requirements
 - Server-rendering
@@ -63,10 +63,8 @@ const styles = css({
     paddingRight: '4px'
   }))
 )
-
-export default ListItem = (props) =>
-  <div className={styles}
-    <img src={props.image.url} />
-    <p>{props.text}</p>
-  </div>
 ```
+
+I still have reservations with the object syntax, during the test build of Shortlist Studio I stalled a number of times as I struggled to implement a simple CSS feature. The mixture of integers, strings, template literals and variable references is a bit nasty. Handling `media`, `nth-child`, `supports` and other CSS stuff is inconsistent. These sort of issues create a fairly steep learning curve for anyone who hasn't worked with the code-base or a similar library.
+
+I _really_ like the tagged template literal syntax, we can write actual CSS.
