@@ -118,7 +118,7 @@ export const space = {
 }
 ```
 
-### Give me a list of tokens
+### Gimme a list of tokens
 * theme colors
 * neutral colors
 * font-families
@@ -136,3 +136,8 @@ export const space = {
 * aspect-ratios
 * border-radius - (scale)
 * icons
+
+### Gimme some examples
+* https://www.lightningdesignsystem.com/design-tokens/
+* http://bits.24ways.org/docs/tokens
+* http://tachyons.io/docs/
