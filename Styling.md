@@ -100,5 +100,22 @@ const style = css({
   width: '150px'
 })
 ```
+Tokens could be imported into this system using simple objects:
+```js
+export const color = {
+  primary: '#ff0',
+  secondary: '#f00'
+}
+export const shadow = {
+  low: `0 0 2px 2px rgba(${grey.primary}, 0.25)`,
+  high: `0 0 20px 10px rgba(${grey.primary}, 0.5)`
+}
+export const space = {
+  xsmall: '4px',
+  small: '8px',
+  medium: '16px',
+  large: '32px'
+}
+```
 
 https://www.lightningdesignsystem.com/design-tokens/
