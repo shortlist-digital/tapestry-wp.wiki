@@ -13,3 +13,40 @@ I _think_ I like this approach, my only worry is the ginormous amount of simple 
 </Wrapper>
 ```
 And how do we handle responsive layout changes? `<Wrapper />` is great and all, but what if we want all its properties apart from padding at the tablet breakpoint?
+
+In this case, the wrapper component could look something like this:
+```js
+import React from 'react'
+
+const widths = {
+  narrow: '600px',
+  medium: '900px',
+  wide: '1200px'
+}
+
+const style = (props) => css({
+  marginLeft: 'auto',
+  marginRight: 'auto,
+  maxWidth: widths[props.width]
+})
+
+const Wrapper = (props) =>
+  <div className={style(props)}>
+    {props.children}
+  </div>
+
+Wrapper.propTypes = {
+  width: PropTypes.string
+}
+Wrapper.defaultProps = {
+  width: 'medium'
+}
+
+export default Wrapper
+```
+And called like this:
+```js
+<Wrapper width="large">
+  Lots of text and components
+</Wrapper>
+```
