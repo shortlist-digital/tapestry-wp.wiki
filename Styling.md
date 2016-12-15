@@ -118,4 +118,21 @@ export const space = {
 }
 ```
 
-https://www.lightningdesignsystem.com/design-tokens/
+### Give me a list of tokens
+* theme colors
+* neutral colors
+* font-families
+* font-sizes - (scale)
+* font-weights - (possibly, might not be relevant)
+* line-height - (scale)
+* letter-spacing - (scale)
+* layers - z-index (scale)
+* spacing - padding/margin, space between elements (scale)
+* sizes - sizes of elements (scale)
+* border-weight - (scale)
+* box-shadows - (scale)
+* animation duration - (scale)
+* animation easing - (scale)
+* aspect-ratios
+* border-radius - (scale)
+* icons
