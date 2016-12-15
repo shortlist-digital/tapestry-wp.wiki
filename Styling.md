@@ -4,7 +4,7 @@ There are a bunch of libraries and techniques that we're testing out, [Aphrodite
 ### Requirements
 - Server-rendering
 - Support for _all_ CSS
-- Performant (obvs)
+- Performant and small file size
 
 ### Implementation
 ???
@@ -35,6 +35,9 @@ export const listItem = css`
   display: inline-block;
   paddingBottom: 4px;
   verticalAlign: top;
+  @supports (display: flex) {
+    display: flex;
+  }
   @media (min-width: ${breakpoint.small}) and (max-width: 899px), (min-width: ${breakpoint.large}) {
     width: 50%;
     & nth-child(2n + 1) {
@@ -54,7 +57,10 @@ const styles = css({
     backgroundColor: grey.light,
     display: 'inline-block',
     paddingBottom: '4px',
-    verticalAlign: 'top'
+    verticalAlign: 'top',
+    '@supports (display: flex)': {
+      display: 'flex'
+    }
   },
   media(specialBreakpoint, {
     width: '50%'
@@ -67,4 +73,4 @@ const styles = css({
 
 I still have reservations with the object syntax, during the test build of Shortlist Studio I stalled a number of times as I struggled to implement a simple CSS feature. The mixture of integers, strings, template literals and variable references is a bit nasty. Handling `media`, `nth-child`, `supports` and other CSS stuff is inconsistent. These sort of issues create a fairly steep learning curve for anyone who hasn't worked with the code-base or a similar library.
 
-I _really_ like the tagged template literal syntax, we can write actual CSS.
+I _really_ like the tagged template literal syntax, we can write actual CSS. All `@media`, `@supports`, `nth-child`, `::before`s and the like can be written consistently. It still allows us to call variables/tokens from the design system in an `${expression}`.
