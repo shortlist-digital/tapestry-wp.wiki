@@ -94,7 +94,7 @@ But can also be mixed with non-token values, preventing us from getting locked i
 ```js
 const style = css({
   top: '2px',
-  left: '2px,
+  left: '2px',
   backgroundColor: theme.primary,
   position: 'absolute',
   width: '150px'
