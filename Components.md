@@ -26,7 +26,7 @@ const widths = {
 
 const style = (props) => css({
   marginLeft: 'auto',
-  marginRight: 'auto,
+  marginRight: 'auto',
   maxWidth: widths[props.width]
 })
 
