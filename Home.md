@@ -37,3 +37,13 @@ export default {
   url: 'foundry.press'
 }
 ```
+
+## How to do the compilation
+
+* Write your "parent project" in ES6 using `import` syntax
+* Include a .babelrc plugin in your "parent project"
+* Have Tapestry *spawn* a new process to transpile it to ES5
+* Use an auto-install-and-load-npm-modules module to get around missing plugins in babelrc?
+* Transpile the "app tree" to ES5 and place it somewhere in the server.
+* The Tapestry web-server will load in the ES% app tree and render HTML
+* The Tapestry client-build will load in the ES5 app tree into the "shell" client.js which includes `react-dom` and `async-props` etc.
