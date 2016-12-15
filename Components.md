@@ -16,7 +16,7 @@ And how do we handle responsive layout changes? `<Wrapper />` is great and all, 
 
 In this case, the wrapper component could look something like this:
 ```js
-import React from 'react'
+import React, { PropTypes } from 'react'
 
 const widths = {
   narrow: '600px',
