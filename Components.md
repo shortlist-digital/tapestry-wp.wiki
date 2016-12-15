@@ -12,8 +12,6 @@ I _think_ I like this approach, my only worry is the ginormous amount of simple 
    </HorizontalChildren>
 </Wrapper>
 ```
-And how do we handle responsive layout changes? `<Wrapper />` is great and all, but what if we want all its properties apart from padding at the tablet breakpoint?
-
 In this case, the wrapper component could look something like this:
 ```js
 import React, { PropTypes } from 'react'
@@ -50,3 +48,4 @@ And called like this:
   Lots of text and components
 </Wrapper>
 ```
+How do we handle responsive layout changes? `<Wrapper />` is great and all, but what if we want all its properties apart from padding at the tablet breakpoint?
