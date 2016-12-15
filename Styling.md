@@ -74,3 +74,31 @@ const styles = css({
 I still have reservations with the object syntax, during the test build of Shortlist Studio I stalled a number of times as I struggled to implement a simple CSS feature. The mixture of integers, strings, template literals and variable references is a bit nasty. Handling `media`, `nth-child`, `supports` and other CSS stuff is inconsistent. These sort of issues create a fairly steep learning curve for anyone who hasn't worked with the code-base or a similar library.
 
 I _really_ like the tagged template literal syntax, we can write actual CSS. All `@media`, `@supports`, `nth-child`, `::before`s and the like can be written consistently. It still allows us to call variables/tokens from the design system in an `${expression}`.
+
+## Tokens
+Alright, so, tokens. I think these can be _awesome_. They're essentially design based variables but generic enough that they can be utilised outside of the website, think React Native, iOS/Android apps, styleguides. They should be defined as JSON or YAML or some configy data type. The idea is best sold by one [Daniel Eden](https://daneden.me/):
+
+> Systems like Tachyons et al. approach this problem by instead documenting and limiting *properties* of components. (I like to think of this as “subatomic” design.) You then create components by composing subatomic components (properties). Rather than creating a component and its variants, you simply have a comprehensive list of “ingredient” subatomic components. Those subatomic components can be combined in thousands of ways to create hundreds of components. The properties of those components are numerous, but constrained to a set of acceptable values (our subatomic components).
+
+So in our system these tokens represent the multitude of properties that can be utilised by a component, they can be as simple as a series of colours or font families but can also represent a scale of spacing, animation properties, vertical layers, aspect-ratios and the like. Instead of using them as classes with predefined CSS properties (`padding-top`, `background-color`), we'd keep the values separate to allow flexibility in how we want to use them. They'll commonly be used in an object like so:
+```js
+const style = css({
+  color: theme.primary,
+  fontFamily: family.display,
+  fontSize: fontSize.large,
+  letterSpacing: tracking.wide,
+  marginBottom: spacing.medium
+})
+```
+But can also be mixed with non-token values, preventing us from getting locked into a system when _realistically_ we'll need to tweak these values during build.
+```js
+const style = css({
+  top: '2px',
+  left: '2px,
+  backgroundColor: theme.primary,
+  position: 'absolute',
+  width: '150px'
+})
+```
+
+https://www.lightningdesignsystem.com/design-tokens/
