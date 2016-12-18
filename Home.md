@@ -45,5 +45,14 @@ export default {
 * Have Tapestry *spawn* a new process to transpile it to ES5
 * Use an auto-install-and-load-npm-modules module to get around missing plugins in babelrc?
 * Transpile the "app tree" to ES5 and place it somewhere in the server.
-* The Tapestry web-server will load in the ES% app tree and render HTML
+* The Tapestry web-server will load in the ES5 app tree and render HTML
 * The Tapestry client-build will load in the ES5 app tree into the "shell" client.js which includes `react-dom` and `async-props` etc.
+
+### Coupla notes about that compilation stuff
+* The Webpack config needs `libraryTarget: "commonjs2"` to correctly return a component tree once imported on the server.
+* The server needs to be written with `require()`s.
+* I think we're going to have to `React.createElement` on the server, it'll impact:
+    * `server.js` - `<AsyncProps />` & `<DefaultHTML />` - not a biggie
+    * `default-routes.js` - We can use the object syntax rather than JSX here right?
+    * `default-html.js` - Replace with a template literal? Helmet has a `toString()` method for this use-case.
+    * Loaders - We're only returning a single element in the `render` method so shouldn't be an issue, but this might change anyway if we're rethinking loaders.
