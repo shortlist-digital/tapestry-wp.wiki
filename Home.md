@@ -51,8 +51,8 @@ export default {
 ### Coupla notes about that compilation stuff
 * The Webpack config needs `libraryTarget: "commonjs2"` to correctly return a component tree once imported on the server.
 * The server needs to be written with `require()`s.
-* I think we're going to have to `React.createElement` on the server, it'll impact:
+* I think we're going to have to `React.createElement` on the server as we won't be transpiling the code-base, it'll impact these files:
     * `server.js` - `<AsyncProps />` & `<DefaultHTML />` - not a biggie
-    * `default-routes.js` - We can use the object syntax rather than JSX here right?
+    * `default-routes.js` - We can use the object syntax rather than JSX here right? [Route config](https://github.com/ReactTraining/react-router/blob/master/docs/guides/RouteConfiguration.md#configuration-with-plain-routes)?
     * `default-html.js` - Replace with a template literal? Helmet has a `toString()` method for this use-case.
     * Loaders - We're only returning a single element in the `render` method so shouldn't be an issue, but this might change anyway if we're rethinking loaders.
