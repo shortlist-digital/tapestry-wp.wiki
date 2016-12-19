@@ -2,7 +2,7 @@ If the parent projects component tree is going to be compiled/transpiled, can we
 
 `treeConfig` and `clientConfig` are the relative webpack configs to output the component tree and the client bundle.
 
-```
+```js
 const build = (context, config, cb) => {
   new webpack(config(context), (err, stats) => {
     if (typeof cb === 'function') cb()
